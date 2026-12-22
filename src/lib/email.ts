@@ -60,12 +60,14 @@ interface SendEmailOptions {
   to: string;
   subject: string;
   html: string;
+  /** Optional RFC 5322 headers, e.g. List-Unsubscribe for campaigns. */
+  headers?: Record<string, string>;
 }
 
-export async function sendEmailDetailed({ to, subject, html }: SendEmailOptions): Promise<{ ok: boolean; error?: string }> {
+export async function sendEmailDetailed({ to, subject, html, headers }: SendEmailOptions): Promise<{ ok: boolean; error?: string }> {
   if (!isConfigured()) {
     const reason = "SMTP is not configured. Add SMTP_HOST, SMTP_USER and SMTP_PASS as Vercel env vars.";
-    console.log(`[EMAIL SKIPPED - no SMTP config] To: ${to} | Subject: ${subject}`);
+    console.log(`[EMAIL SKIPPED - no SMTP config] Subject: ${subject}`);
     return { ok: false, error: reason };
   }
 
@@ -80,6 +82,7 @@ export async function sendEmailDetailed({ to, subject, html }: SendEmailOptions)
         to,
         subject,
         html,
+        headers,
       });
       return { ok: true };
     } catch (error) {

@@ -215,6 +215,7 @@ export function ImageQualityOptimizer() {
                       </div>
                       <button
                         onClick={() => handleDownload(variant, result.file.name)}
+                        aria-label={`Download ${variant.quality}% quality JPEG`}
                         className="shrink-0 rounded-lg bg-brand-500 p-2 text-white hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-700"
                       >
                         <Download className="h-4 w-4" />

@@ -22,7 +22,8 @@ import { getAffiliatesForCategory } from "@/lib/affiliates";
 import { CATEGORY_SEO } from "@/config/category-seo";
 import { getProsCons } from "@/config/pros-cons";
 import { getSiteUrl } from "@/lib/utils";
-import { SITE_LAST_REVIEWED } from "@/lib/constants";
+import { SITE_LAST_REVIEWED, SITE_LAST_REVIEWED_ISO } from "@/lib/constants";
+import { AUTHOR } from "@/config/author";
 import { isToolIndexable } from "@/lib/indexing";
 import { TOOL_GUIDES } from "@/config/tool-guides";
 import { renderBlogContent } from "@/lib/blog-renderer";
@@ -312,6 +313,9 @@ export default async function SlugPage({ params }: Props) {
         url={`${getSiteUrl()}/tools/${tool.slug}`}
         category={tool.category}
         areasServed={tool.areaServed}
+        dateModified={SITE_LAST_REVIEWED_ISO}
+        authorName={AUTHOR.name}
+        authorUrl={`${getSiteUrl()}/author/sandy-dixit`}
       />
       <HowToSchema
         name={tool.name}
@@ -330,12 +334,21 @@ export default async function SlugPage({ params }: Props) {
             <div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{tool.name}</h1>
               <p className="mt-2 text-gray-500 dark:text-gray-400">{tool.description}</p>
+              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                <span>Reviewed by {AUTHOR.name}</span>
+                <span aria-hidden="true">•</span>
+                <span>
+                  Last reviewed:{" "}
+                  <time dateTime={SITE_LAST_REVIEWED_ISO}>{SITE_LAST_REVIEWED}</time>
+                </span>
+              </p>
             </div>
             {tool.quickAnswer && (
               <QuickAnswer
                 question={`What does the ${tool.name} do?`}
                 answer={tool.quickAnswer}
                 lastReviewed={SITE_LAST_REVIEWED}
+                canonicalUrl={`${getSiteUrl()}/tools/${tool.slug}`}
               />
             )}
             <ToolRenderer slug={tool.slug} />

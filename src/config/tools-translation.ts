@@ -1,4 +1,4 @@
-import { ToolConfig } from "@/types/tool";
+﻿import { ToolConfig } from "@/types/tool";
 
 export const translationTools: ToolConfig[] = [
   {
@@ -7,25 +7,25 @@ export const translationTools: ToolConfig[] = [
     category: "Translation Tools",
     categorySlug: "translation",
     description: "Translate text between 20+ languages online for free",
-    longDescription: "Translate any text between Hindi, English, Tamil, Telugu, Bengali, and 20+ other languages instantly. Type or paste your text, pick the source and target language, and get a clean translation you can copy. Ideal for translating quick phrases, messages, documents snippets, and learning materials without switching apps. Free, works in the browser, with both Indian and international language support.",
+    longDescription: "Translate any text between Hindi, English, Tamil, Telugu, Bengali, and 20+ other languages instantly. Type or paste your text, pick the source and target language, and get a clean translation you can copy in one click. No signup, no login, and no complicated settings. This is handy for quick messages, study notes, travel phrases, or understanding text in another language.",
     instructions: [
+      "Enter or paste the text you want to translate",
       "Select the source and target language",
-      "Type or paste your text",
-      "Click Translate",
-      "Copy the translated text",
+      "Click Translate to get the result",
     ],
-    processingType: "server",
-    seoTitle: "Text Translator - Free Online Language Translator | ToolPilot",
-    seoDescription: "Translate text between 20+ languages online for free. Hindi to English, English to Hindi, and more. Fast and easy.",
-    keywords: ["text translator", "language translator", "hindi to english translator", "translate text", "hindi english translation"],
+    processingType: "browser",
+    seoTitle: "Free Text Translator â€“ Hindi to English & 20+ Languages | ToolPilot",
+    seoDescription: "Translate text between Hindi, English, and 20+ languages online for free. Useful for Hindi to English, English to Hindi, and quick multilingual drafts. No signup.",
+    keywords: ["translate text online", "english to hindi translator", "hindi to english translator", "free language translator", "online translator"],
     icon: "Languages",
     faqs: [
-      { question: "How many languages are supported?", answer: "The translator supports 20+ languages including Hindi, English, Tamil, Telugu, Bengali, Gujarati, and several international languages like Spanish, French, and German." },
-      { question: "How long can the text be?", answer: "Each request supports up to 5,000 characters. For longer documents, break the text into smaller parts." },
-      { question: "Is the translation free?", answer: "Yes. The free translator covers most everyday phrases and sentences. It uses a free translation service, so very long or highly technical text may be less accurate." },
-      { question: "Can I translate Hindi to English?", answer: "Absolutely. Hindi to English and English to Hindi are among the most common pairs and are fully supported." },
+      { question: "Is the translator free to use?", answer: "Yes. You can translate text for free with no signup or login." },
+      { question: "Which languages are supported?", answer: "It supports 20+ popular languages including Hindi, English, Tamil, Telugu, Bengali, Marathi, Gujarati, Urdu, Spanish, French, German, Arabic, Chinese, and more." },
+      { question: "Can I translate long paragraphs?", answer: "Yes. You can paste a full paragraph or a short document section and translate it in one go." },
+      { question: "Is my text stored anywhere?", answer: "Your text is used only to produce the translation and is not stored by us. Avoid pasting sensitive personal information." },
+      { question: "Why might a translation look imperfect?", answer: "Automatic translation is best for general meaning. For official, legal, or medical text, always review the output with a fluent speaker." },
     ],
-    relatedTools: ["transliteration", "word-counter", "ai-text-summarizer"],
+    relatedTools: ["word-counter", "ai-paraphraser", "text-to-speech"],
   },
   {
     name: "Transliteration (Hindi)",
@@ -33,7 +33,7 @@ export const translationTools: ToolConfig[] = [
     category: "Translation Tools",
     categorySlug: "translation",
     description: "Convert Roman English Hindi to Devanagari script",
-    longDescription: "Type Hindi using English (Roman) letters and convert it instantly to the Devanagari script used in Hindi. For example, type \"namaste dosto\" and get \"नमस्ते दोस्तों\". This is perfect for people who are more comfortable typing Hindi in English letters but want the proper Devanagari output for documents, messages, and social media. Everything runs in your browser — no upload, fully private.",
+    longDescription: "Type Hindi using English (Roman) letters and convert it instantly to the Devanagari script used in Hindi. For example, type \"namaste dosto\" and get \"à¤¨à¤®à¤¸à¥à¤¤à¥‡ à¤¦à¥‹à¤¸à¥à¤¤à¥‹à¤‚\". This is useful when you are comfortable typing Hindi in English letters but need proper Devanagari for documents, messages, or social media. Everything runs in your browser â€” no upload, fully private.",
     instructions: [
       "Type Hindi using English letters (e.g. namaste)",
       "Click Convert",
@@ -45,11 +45,12 @@ export const translationTools: ToolConfig[] = [
     keywords: ["hindi transliteration", "roman to devanagari", "english to hindi typing", "hindi transliteration tool", "type hindi in english"],
     icon: "Type",
     faqs: [
-      { question: "What is transliteration?", answer: "Transliteration converts the sound of one script into another. Here we convert Hindi typed in Roman (English) letters into the Devanagari script, so \"namaste\" becomes \"नमस्ते\"." },
-      { question: "Is this different from translation?", answer: "Yes. Transliteration keeps the same Hindi words but changes the script. It does not translate meaning — it just writes the Hindi word in Devanagari." },
+      { question: "What is transliteration?", answer: "Transliteration converts the sound of one script into another. Here we convert Hindi typed in Roman (English) letters into the Devanagari script, so \"namaste\" becomes \"à¤¨à¤®à¤¸à¥à¤¤à¥‡\"." },
+      { question: "Is this different from translation?", answer: "Yes. Transliteration keeps the same Hindi words but changes the script. It does not translate meaning â€” it only changes how the Hindi word is written." },
       { question: "Is my text uploaded anywhere?", answer: "No. Transliteration runs fully in your browser, so your text never leaves your device." },
-      { question: "How do I type sounds like 'kh' or 'sh'?", answer: "Use two letters for aspirated sounds: kha → ख, cha → च, and sha → श. The tool handles common Hindi sound combinations." },
+      { question: "How do I type sounds like 'kh' or 'sh'?", answer: "Use common letter combinations for aspirated sounds: kha â†’ à¤–, cha â†’ à¤›, sha â†’ à¤¶. The tool handles common Hindi sound combinations." },
     ],
     relatedTools: ["text-translator", "word-counter", "ai-paraphraser"],
   },
 ];
+

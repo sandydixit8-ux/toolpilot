@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gaEvent } from "@/lib/analytics";
+import { CONSENT_EVENT, CONSENT_KEY, hasConsent } from "@/lib/consent";
 
 export function PageViewTracker() {
   const pathname = usePathname();
@@ -14,24 +15,38 @@ export function PageViewTracker() {
     const automated =
       navigator.webdriver === true ||
       new URLSearchParams(window.location.search).has("_qa");
-    fetch("/api/analytics/pageview", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        path: pathname,
-        referrer: document.referrer || "",
-        automated,
-      }),
-      keepalive: true,
-    }).catch(() => {});
+    let sent = false;
 
-    // GA4 client-side pageview. gtag('config') only fires once on load, so
-    // soft navigations between tool pages would otherwise never be counted.
-    gaEvent("page_view", {
-      page_path: pathname,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
+    const record = () => {
+      // First-party usage analytics is optional: do not send it before the
+      // visitor grants the analytics purpose (DPDP s.4(a) / s.6).
+      if (sent || !hasConsent(localStorage.getItem(CONSENT_KEY), "analytics")) return;
+      sent = true;
+
+      fetch("/api/analytics/pageview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: pathname,
+          referrer: document.referrer || "",
+          automated,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+
+      // GA4 client-side pageview. gtag('config') only fires once on load, so
+      // soft navigations between tool pages would otherwise never be counted.
+      gaEvent("page_view", {
+        page_path: pathname,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    };
+
+    record();
+    const onConsent = () => record();
+    window.addEventListener(CONSENT_EVENT, onConsent);
+    return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, [pathname]);
 
   // Delegated listeners so every tool's download and every outbound click is

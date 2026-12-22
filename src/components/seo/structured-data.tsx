@@ -4,6 +4,7 @@ export function OrganizationSchema() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${getSiteUrl()}/#organization`,
     name: "ToolPilot",
     url: getSiteUrl(),
     description: "Free Online Tools for Work, Money, Career & Everyday Life",
@@ -46,6 +47,7 @@ export function WebsiteSchema() {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${getSiteUrl()}/#website`,
     name: "ToolPilot",
     url: getSiteUrl(),
     potentialAction: {
@@ -74,12 +76,18 @@ export function WebAppSchema({
   url,
   category,
   areasServed,
+  dateModified,
+  authorName,
+  authorUrl,
 }: {
   name: string;
   description: string;
   url: string;
   category?: string;
   areasServed?: string[];
+  dateModified?: string;
+  authorName?: string;
+  authorUrl?: string;
 }) {
   const data = {
     "@context": "https://schema.org",
@@ -97,6 +105,16 @@ export function WebAppSchema({
       priceCurrency: "USD",
     },
     ...(category ? { applicationSubCategory: category } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    ...(authorName
+      ? {
+          author: {
+            "@type": "Person",
+            name: authorName,
+            ...(authorUrl ? { url: authorUrl } : {}),
+          },
+        }
+      : {}),
     // SEO/GEO: tell search and answer engines exactly which audiences the tool
     // is built for (US/UK tax tools, etc.).
     ...(areasServed && areasServed.length

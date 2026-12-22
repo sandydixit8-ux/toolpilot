@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { BreadcrumbListSchema } from "@/components/seo/structured-data";
 import { QuickAnswer } from "@/components/seo/quick-answer";
 import { renderBlogContent, getBlogToc } from "@/lib/blog-renderer";
 import { getRelatedPosts } from "@/lib/related-posts";
@@ -101,6 +100,8 @@ export default async function BlogPostPage({ params }: Props) {
             description: post.seoDescription,
             author: {
               "@type": "Person",
+              // Same @id as the author page, so every post resolves to one person.
+              "@id": `${getSiteUrl()}/author/sandy-dixit#person`,
               name: AUTHOR.name,
               url: AUTHOR.url,
               jobTitle: AUTHOR.role,
@@ -114,15 +115,12 @@ export default async function BlogPostPage({ params }: Props) {
             datePublished: post.publishedAt?.toISOString(),
             dateModified: post.updatedAt?.toISOString(),
             url: `${getSiteUrl()}/blog/${post.slug}`,
+            image: [`${getSiteUrl()}/og.png`],
             mainEntityOfPage: { "@type": "WebPage", "@id": `${getSiteUrl()}/blog/${post.slug}` },
           }).replace(/</g, "\\u003c").replace(/>/g, "\\u003e"),
         }}
         />
-      <BreadcrumbListSchema items={[
-        { name: "Home", url: getSiteUrl() },
-        { name: "Blog", url: `${getSiteUrl()}/blog` },
-        { name: post.title, url: `${getSiteUrl()}/blog/${post.slug}` },
-      ]} />
+      {/* Breadcrumb JSON-LD is emitted once by the <Breadcrumbs> component below. */}
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumbs items={[
         { label: "Blog", href: "/blog" },
@@ -150,8 +148,9 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="mt-6">
         <QuickAnswer
           question={post.title}
-            answer={post.excerpt ?? ""}
-          />
+          answer={post.excerpt ?? ""}
+          canonicalUrl={`${getSiteUrl()}/blog/${post.slug}`}
+        />
       </div>
       {toc.length >= 2 && (
         <details className="mt-6 rounded-xl border border-gray-200 dark:border-gray-800 p-4">

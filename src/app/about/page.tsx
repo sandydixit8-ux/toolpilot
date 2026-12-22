@@ -68,6 +68,10 @@ export default function AboutPage() {
           <a href="/editorial-policy">editorial and review policy</a>, or get in touch at{" "}
           <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.
         </p>
+        <p>
+          <a href={AUTHOR.path}>Read the full author page</a> for a biography, the topics covered,
+          and the latest guides.
+        </p>
         <AuthorBio />
 
         <h2>Our Story</h2>
@@ -80,12 +84,12 @@ export default function AboutPage() {
         <p>
           So we built it. ToolPilot launched with a handful of tools and has grown to over{" "}
           {allTools.length} free online tools across {CATEGORIES.length} categories. Every tool runs
-          directly in your browser whenever possible, meaning your files never leave your device.
+          directly in your browser whenever possible; for those browser-based tools your files do not leave your device. A few document-conversion and translation tools are processed elsewhere, as described in our Privacy Policy.
         </p>
 
         <h2>Our Values</h2>
         <ul>
-          <li><strong>Privacy First</strong> - Whenever possible, tools process data in your browser. Your files never leave your device. We don&apos;t track, store, or sell your data.</li>
+          <li><strong>Privacy First</strong> - Browser-based tools process your files on your device, and those files are never uploaded. We do use analytics and advertising cookies, but only after you accept them, and we never sell your data. Our <a href="/privacy">privacy policy</a> says exactly what is collected.</li>
           <li><strong>Always Free</strong> - No hidden charges, no premium plans, no &quot;free trial&quot; tricks. Every tool is free to use, today and forever.</li>
           <li><strong>Simple &amp; Fast</strong> - Clean interfaces with instant results. No unnecessary complexity, no bloated features you&apos;ll never use.</li>
           <li><strong>Accessible</strong> - Works on any device, any browser, any screen size. Designed for everyone, everywhere.</li>

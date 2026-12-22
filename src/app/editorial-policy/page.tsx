@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AUTHOR } from "@/config/author";
+import { LEGAL } from "@/config/legal";
 
 export const metadata: Metadata = {
   title: "Editorial & Review Policy",
@@ -11,7 +12,11 @@ export default function EditorialPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 prose dark:prose-invert">
       <h1>Editorial &amp; Review Policy</h1>
-      <p><em>Last updated: September 2026</em></p>
+      <p>
+        <em>
+          Last updated: <time dateTime={LEGAL.updatedIso}>{LEGAL.updatedLabel}</time>
+        </em>
+      </p>
 
       <h2>Who Is Responsible</h2>
       <p>
@@ -41,12 +46,26 @@ export default function EditorialPolicyPage() {
         <li><strong>Ongoing review</strong> — tools and their instructions are re-checked on a rolling basis and updated whenever a bug, browser change, or user report appears.</li>
       </ul>
 
+      <h2>Our Use of AI</h2>
+      <p>
+        We use AI assistance for first drafts, code scaffolding and copy-editing. We do not publish
+        unreviewed AI output. Every figure, rate and formula in a published guide is checked by a person
+        against a primary source — the Income-tax Act and the annual Finance Act, the CGST Act, EPFO
+        circulars, HMRC and IRS publications — not against another calculator. Calculator formulas are
+        written and tested by hand.
+      </p>
+      <p>
+        If a page has not been through that review, it is not published. Where a tool or guide has been
+        materially produced with AI assistance, the page still carries a named author and a review date,
+        because a person remains accountable for it.
+      </p>
+
       <h2>How We Handle Errors and Feedback</h2>
       <p>
         If a tool returns a wrong result, users can report it through the{" "}
         <a href="/contact">contact page</a>. Reported issues are reproduced, fixed, and re-tested
-        before deployment. We add fixes to the relevant tool and review related tools for the same
-        class of error.
+        before deployment. We confirm receipt within 2 working days and add fixes to the relevant tool,
+        then review related tools for the same class of error.
       </p>
 
       <h2>Blog and Guide Content</h2>
@@ -78,6 +97,22 @@ export default function EditorialPolicyPage() {
         Guides are re-checked on a rolling basis, and content tied to a changing rule — tax rates,
         GST thresholds, platform limits, exam eligibility — is prioritised. The review date shown on
         each guide reflects when that specific page was last checked.
+      </p>
+
+      <h2>Indexing and quality gate</h2>
+      <p>
+        Not every page we publish is submitted to search engines. A page is presented for indexing
+        only when it has a clear purpose, a named author and review date, tested functionality and
+        original explanatory content. Tools and guides that do not yet meet that bar remain fully
+        usable through the site and its category pages, but are marked <code>noindex</code> and left
+        out of the sitemap until they are improved. Template-generated comparison pages are also
+        kept out of the index rather than being published as thin, repetitive articles.
+      </p>
+      <p>
+        This is a deliberate editorial decision, not a technical failure: we would rather submit a
+        smaller set of pages we stand behind than a large set of near-identical ones. Nothing is
+        deleted without approval; a page can be brought into the index by improving its content and
+        flipping a single flag in the site configuration.
       </p>
 
       <h2>Transparency</h2>

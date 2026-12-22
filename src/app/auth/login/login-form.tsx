@@ -15,6 +15,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,6 +42,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   };
 
   const handleGoogleLogin = () => {
+    if (!ageConfirmed) return;
     signIn("google", { callbackUrl });
   };
 
@@ -54,10 +56,31 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
 
         {googleEnabled && (
           <>
+            <label className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
+              <input
+                type="checkbox"
+                checked={ageConfirmed}
+                onChange={(e) => setAgeConfirmed(e.target.checked)}
+                required
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              />
+              <span>
+                I am 18 or older and agree to the{" "}
+                <Link href="/terms" className="underline hover:text-blue-600 dark:hover:text-blue-400">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="underline hover:text-blue-600 dark:hover:text-blue-400">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full flex items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+              disabled={!ageConfirmed}
+              className="w-full flex items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />

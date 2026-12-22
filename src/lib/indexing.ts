@@ -1,4 +1,5 @@
 import { allTools } from "@/config/tools";
+import { TOOL_GUIDES } from "@/config/tool-guides";
 
 /**
  * Which pages we ask Google (and by extension AdSense) to evaluate.
@@ -36,6 +37,14 @@ const indexableTools = new Set(
   allTools.filter((t) => t.popular || t.featured).map((t) => t.slug)
 );
 for (const slug of EXTRA_INDEXABLE_TOOL_SLUGS) indexableTools.add(slug);
+
+// A tool earns a place in the index when someone has written a substantive,
+// hand-checked guide for it. This keeps the gate data-driven: adding a guide
+// is enough, and no page has to be flipped in several places.
+export const TOOL_GUIDE_MIN_WORDS = 300;
+for (const [slug, guide] of Object.entries(TOOL_GUIDES)) {
+  if (countContentWords(guide.markdown) >= TOOL_GUIDE_MIN_WORDS) indexableTools.add(slug);
+}
 
 export function isToolIndexable(slug: string): boolean {
   return indexableTools.has(slug);

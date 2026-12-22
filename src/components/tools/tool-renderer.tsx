@@ -5,6 +5,7 @@ import { getToolComponent } from "@/components/tools";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePathname } from "next/navigation";
 import { gaEvent } from "@/lib/analytics";
+import { CONSENT_EVENT, CONSENT_KEY, hasConsent } from "@/lib/consent";
 
 function ToolSkeleton() {
   return (
@@ -23,22 +24,33 @@ function ToolSkeleton() {
 function TrackToolUsage({ slug }: { slug: string }) {
   const pathname = usePathname();
   useEffect(() => {
-    // GA4: measure which tools get views so you can invest content there.
-    gaEvent("tool_view", { tool_slug: slug, page_path: pathname });
-    fetch("/api/analytics/event", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        event: "tool_view",
-        page: slug,
-        metadata: {
-          path: pathname,
-          automated:
-            navigator.webdriver === true ||
-            new URLSearchParams(window.location.search).has("_qa"),
-        },
-      }),
-    }).catch(() => {});
+    const record = () => {
+      // GA4: measure which tools get views so you can invest content there.
+      gaEvent("tool_view", { tool_slug: slug, page_path: pathname });
+      fetch("/api/analytics/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "tool_view",
+          page: slug,
+          metadata: {
+            path: pathname,
+            automated:
+              navigator.webdriver === true ||
+              new URLSearchParams(window.location.search).has("_qa"),
+          },
+        }),
+      }).catch(() => {});
+    };
+    if (hasConsent(localStorage.getItem(CONSENT_KEY), "analytics")) {
+      record();
+      return;
+    }
+    const onConsent = () => {
+      if (hasConsent(localStorage.getItem(CONSENT_KEY), "analytics")) record();
+    };
+    window.addEventListener(CONSENT_EVENT, onConsent);
+    return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, [slug, pathname]);
   return null;
 }

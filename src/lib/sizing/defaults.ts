@@ -1,0 +1,112 @@
+import type { AssessmentInput } from "./types";
+
+/**
+ * A realistic starting point: a small SaaS product with 500 daily users,
+ * multi-AZ production, a warm DR site, and a Postgres database.
+ */
+export function defaultAssessmentInput(): AssessmentInput {
+  return {
+    project: {
+      projectName: "Example Sizing Project",
+      applicationName: "Example SaaS Platform",
+      organization: "Example Pvt Ltd",
+      industry: "Technology",
+      applicationCategory: "SaaS Platform",
+      description: "A multi-tenant SaaS platform with a REST API and a web dashboard.",
+      technologyStack: "Next.js, Node.js, PostgreSQL, Redis",
+      deploymentType: "Cloud",
+      hostingPreference: "AWS",
+      environment: "Production",
+      goLiveDate: "2027-01-15",
+      region: "us-east-1",
+    },
+    concurrency: {
+      registeredUsers: 10_000,
+      dau: 500,
+      mau: 2_000,
+      peakConcurrentUsers: 0,
+      peakConcurrentPercent: 10,
+      avgSessionDurationMin: 10,
+      sessionsPerDay: 1.5,
+      annualGrowthPercent: 50,
+    },
+    rps: {
+      requestsPerUserPerMin: 2,
+      peakTrafficMultiplier: 3,
+      burstMultiplier: 1.5,
+      readPercent: 80,
+      backgroundJobsPerMin: 30,
+      externalCallsPerRequest: 0.5,
+    },
+    cpu: {
+      cpuMsPerRequest: 40,
+      cpuUtilTargetPercent: 70,
+      overheadPercent: 20,
+      safetyMarginPercent: 30,
+    },
+    memory: {
+      avgResponseMs: 200,
+      memUtilTargetPercent: 75,
+      os: "linux",
+      baseAppMemoryGb: 0.5,
+      memoryPerInFlightRequestMb: 5,
+      cacheGb: 0,
+      monitoringAgentMb: 256,
+    },
+    storage: {
+      initialDbGb: 1,
+      dailyDataGrowthGb: 0.05,
+      avgFileUploadMb: 2,
+      uploadsPerDay: 100,
+      retentionDays: 365,
+      logRetentionDays: 30,
+      backupFrequency: "daily",
+      compressionRatio: 0.6,
+      replicationFactor: 1,
+      archivePercent: 0,
+    },
+    bandwidth: {
+      avgRequestKb: 2,
+      avgResponseKb: 50,
+      avgUploadMb: 2,
+      uploadsPerDay: 100,
+      replicationMbps: 0,
+      backupWindowHours: 4,
+      overheadPercent: 10,
+    },
+    database: {
+      engine: "postgresql",
+      readPercent: 80,
+      avgResponseMs: 5,
+      hotDataPercent: 20,
+      readIopsPerRequest: 1,
+      writeIopsPerRequest: 2,
+    },
+    ha: {
+      mode: "multi-az",
+      availabilityTargetPercent: 99.9,
+    },
+    dr: {
+      tier: "warm",
+      rtoHours: 4,
+      rpoHours: 1,
+      replicationMbps: 10,
+    },
+    environments: [
+      { kind: "development", computeShare: 0.15, storageShare: 0.1, enabled: true },
+      { kind: "testing", computeShare: 0.2, storageShare: 0.15, enabled: true },
+      { kind: "staging", computeShare: 0.3, storageShare: 0.3, enabled: true },
+      { kind: "production", computeShare: 1, storageShare: 1, enabled: true },
+      { kind: "disaster-recovery", computeShare: 0.25, storageShare: 1, enabled: true },
+    ],
+    pricing: {
+      provider: "aws",
+      region: "us-east-1",
+      currency: "USD",
+      loadBalancers: 2,
+      monitoringHosts: 2,
+    },
+    vCpuPerInstance: 2,
+    ramPerInstanceGb: 4,
+  };
+}

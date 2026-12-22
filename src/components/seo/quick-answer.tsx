@@ -6,7 +6,8 @@ import { getSiteUrl } from "@/lib/utils";
  * AI answer engines (Google AI Overviews, ChatGPT, Perplexity, Bing Copilot)
  * extract a short, self-contained, declarative answer near the top of a page.
  * This renders a concise question + 40-60 word answer, backed by `Speakable`
- * and `Question`/`Answer` structured data so the passage is machine-readable.
+ * structured data. FAQ/Question markup is emitted once by `FAQSection` so a
+ * page never contains competing or duplicate FAQ schema blocks.
  *
  * Keep answers factual and standalone: no pronouns referring to the page, no
  * "click below", just the answer a reader could quote on its own.
@@ -15,29 +16,17 @@ export function QuickAnswer({
   question,
   answer,
   lastReviewed,
+  canonicalUrl,
 }: {
   question: string;
   answer: string;
   lastReviewed?: string;
+  canonicalUrl?: string;
 }) {
-  const url = `${getSiteUrl()}#quick-answer`;
+  const url = `${canonicalUrl || getSiteUrl()}#quick-answer`;
 
   return (
     <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-5 dark:border-blue-900/50 dark:bg-blue-950/20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Question",
-            name: question,
-            acceptedAnswer: { "@type": "Answer", text: answer },
-            ...(lastReviewed ? { dateModified: lastReviewed } : {}),
-          })
-            .replace(/</g, "\\u003c")
-            .replace(/>/g, "\\u003e"),
-        }}
-      />
       <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
         Quick answer
       </p>
@@ -57,6 +46,7 @@ export function QuickAnswer({
             "@context": "https://schema.org",
             "@type": "WebPage",
             url,
+            ...(lastReviewed ? { dateModified: lastReviewed } : {}),
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: ["#quick-answer"],

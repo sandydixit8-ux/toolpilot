@@ -53,14 +53,33 @@ export function middleware(request: NextRequest) {
   // script-src keeps 'unsafe-inline' on purpose: AdSense and the GA4 bootstrap
   // inject inline tags, and a nonce policy would force every route to render
   // per-request, giving up the ISR/CDN caching the site depends on.
-  // 'unsafe-eval' is not needed: the only WebAssembly users (ffmpeg.wasm,
-  // tesseract.js) are covered by the narrower 'wasm-unsafe-eval', and pdf.js
-  // disables its optional eval path when CSP forbids it.
+  // 'unsafe-eval' is not needed in production: the only WebAssembly users
+  // (ffmpeg.wasm, tesseract.js) are covered by the narrower
+  // 'wasm-unsafe-eval', and pdf.js disables its optional eval path when CSP
+  // forbids it. Next's dev overlay does need eval, so allow it in development
+  // only — otherwise React never hydrates locally and every tool looks dead.
+  const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   response.headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://utt.impactcdn.com https://cdn.jsdelivr.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' blob: https://unpkg.com https://pagead2.googlesyndication.com https://adservice.google.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.clarity.ms https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://csi.gstatic.com ${extraConnect}; frame-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://www.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com`
+    `default-src 'self'; script-src 'self'${devEval} 'unsafe-inline' 'wasm-unsafe-eval' blob: https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://utt.impactcdn.com https://cdn.jsdelivr.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' blob: https://unpkg.com https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://adservice.google.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.clarity.ms https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://csi.gstatic.com ${extraConnect}; frame-src 'self' https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://adservice.google.com https://www.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com`
   );
   response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+
+  // OpenGraph image generators and the feed are assets, not content pages.
+  // Search Console was crawling the ?hash variants as "Crawled - currently
+  // not indexed" URLs. Keep them crawlable so Google can see this header,
+  // but mark them noindex instead of disallowing them in robots.txt.
+  const pathname = request.nextUrl.pathname;
+  if (pathname.includes("/opengraph-image") || pathname === "/feed.xml") {
+    response.headers.set("X-Robots-Tag", "noindex");
+  }
+
+  // GSC Soft 404: Google crawled the SearchAction template literally.
+  // Redirect the placeholder to the real tools listing.
+  const q = request.nextUrl.searchParams.get("q");
+  if (pathname === "/tools" && q && q.includes("{search_term_string}")) {
+    return NextResponse.redirect(new URL("/tools", request.url), 308);
+  }
 
   if (request.nextUrl.pathname.startsWith("/api/")) {
     const rawIp =

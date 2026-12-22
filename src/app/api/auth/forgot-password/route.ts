@@ -37,6 +37,9 @@ export async function POST(request: Request) {
     });
 
     const resetUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://www.toolpilotpro.in"}/auth/reset-password?token=${token}`;
+    // Correlation id only. Never log the address, the reset URL or the token:
+    // anyone with log access could otherwise take over the account.
+    const ref = crypto.randomBytes(6).toString("hex");
 
     const emailContent = passwordResetEmail(resetUrl);
     const delivery = await sendEmailDetailed({
@@ -46,13 +49,12 @@ export async function POST(request: Request) {
     });
 
     if (delivery.ok) {
-      console.log(`[PASSWORD RESET] Email sent to ${normalizedEmail}`);
+      console.log(`[PASSWORD RESET] Email sent (ref=${ref})`);
     } else {
       // The response stays generic to avoid leaking which addresses exist, so
       // the failure has to be visible in the logs instead. /api/admin/email-test
-      // verifies the same transport on demand.
-      console.error(`[PASSWORD RESET] Delivery failed for ${normalizedEmail}: ${delivery.error}`);
-      console.log(`\n========== PASSWORD RESET (undelivered) ==========\nEmail: ${normalizedEmail}\nReset URL: ${resetUrl}\nExpires: ${expiresAt.toISOString()}\n==================================================\n`);
+      // verifies the same transport on demand. Log only the correlation id.
+      console.error(`[PASSWORD RESET] Delivery failed (ref=${ref}): ${delivery.error}`);
     }
 
     return NextResponse.json({

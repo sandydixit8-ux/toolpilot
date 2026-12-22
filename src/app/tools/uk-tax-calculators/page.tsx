@@ -99,6 +99,7 @@ export default function UkTaxHubPage() {
           question="What are the best free UK tax calculators?"
           answer="ToolPilot offers three free UK tax calculators for 2025/26: the UK Income Tax Calculator applies the £12,570 personal allowance and 20/40/45% bands, the National Insurance Calculator charges 8% and 2% Class 1 NI, and the VAT Calculator adds or removes 20%, 5% or 0% VAT. All run in your browser with no signup."
           lastReviewed={SITE_LAST_REVIEWED}
+        canonicalUrl={`${SITE_URL}/tools/uk-tax-calculators`}
         />
 
         <section className="mt-8 grid gap-4 sm:grid-cols-1">

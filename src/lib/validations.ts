@@ -23,6 +23,9 @@ export const leadSchema = z.object({
 
 export const newsletterSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
+  ageConfirmed: z.literal(true, {
+    errorMap: () => ({ message: "You must confirm you are 18 or older" }),
+  }),
 });
 
 export const newsletterCampaignSchema = z.object({

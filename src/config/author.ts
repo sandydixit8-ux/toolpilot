@@ -1,12 +1,12 @@
 import { SITE_URL } from "@/lib/constants";
 
 export const AUTHOR = {
-  name: "Sandy Dixit",
+  name: "Sandeep Dixit",
   role: "Founder & Editor",
   initials: "SD",
-  path: "/about#sandy-dixit",
-  url: `${SITE_URL}/about#sandy-dixit`,
-  bio: "Sandy Dixit is the founder and editor of ToolPilot. He builds and maintains the site's free browser-based tools and personally reviews every guide published here.",
+  path: "/author/sandy-dixit",
+  url: `${SITE_URL}/author/sandy-dixit`,
+  bio: "Sandeep Dixit is the founder and editor of ToolPilot. He builds and maintains the site's free browser-based tools and personally reviews every guide published here.",
   shortBio:
     "Founder and editor of ToolPilot. Builds the tools, reviews every guide, and updates them whenever the underlying rules change.",
   email: "support@toolpilotpro.in",
