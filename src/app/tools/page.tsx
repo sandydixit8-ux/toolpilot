@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { BannerAd } from "@/components/ads/ad-banner";
@@ -33,6 +34,12 @@ type Props = { searchParams: Promise<{ q?: string }> };
 export default async function ToolsPage({ searchParams }: Props) {
   const { q } = await searchParams;
   const query = q?.trim() ?? "";
+  // Google sometimes crawls the SearchAction URL template literally
+  // (/tools?q={search_term_string}), which renders as a bogus "no results"
+  // page and gets flagged as Soft 404 in Search Console.
+  if (query === "{search_term_string}" || query.includes("{search_term_string}")) {
+    redirect("/tools");
+  }
   const results = query ? searchTools(query) : [];
 
   return (

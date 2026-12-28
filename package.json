@@ -17,6 +17,7 @@
     "db:migrate": "prisma migrate dev",
     "db:migrate:prod": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "db:add-sizing": "prisma db execute --file prisma/sql/add-sizing-project.sql --schema prisma/schema.prisma",
     "seed:blog": "tsx scripts/seed-blog.ts",
     "seed:blog:2": "tsx scripts/seed-blog-2.ts",
     "seed:blog:3": "tsx scripts/seed-blog-3.ts",

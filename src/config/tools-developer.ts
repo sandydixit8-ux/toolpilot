@@ -370,8 +370,8 @@ export const developerTools: ToolConfig[] = [
       "Click Download PNG to save the high-resolution image",
     ],
     processingType: "browser",
-    seoTitle: "QR Code Generator – Free Online QR Code Creator | ToolPilot",
-    seoDescription: "Generate free QR codes online with custom colors. Create, preview, and download QR codes for URLs and text instantly.",
+    seoTitle: "QR Code Generator - Free QR Code for URL or Text | ToolPilot",
+    seoDescription: "Create a free QR code online for a URL or text. Customize colors, preview instantly, and download a PNG. No signup.",
     keywords: ["qr code generator", "create qr code", "free qr code", "qr code maker"],
     icon: "Code2",
     faqs: [

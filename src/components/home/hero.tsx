@@ -8,14 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Tilt } from "@/components/motion/tilt";
 import { Floating } from "@/components/motion/floating";
 import { AnimatedGradientText } from "@/components/motion/animated-gradient-text";
-import { searchTools } from "@/config/tools";
+import { allTools, searchTools } from "@/config/tools";
 import { cn } from "@/lib/utils";
 
+const TOOL_COUNT = allTools.length;
 const stats = [
-  { value: "91", label: "Free tools" },
+  { value: String(TOOL_COUNT), label: "Free tools" },
   { value: "9", label: "Categories" },
-  { value: "100%", label: "Browser-side" },
-  { value: "₹0", label: "Forever" },
+  { value: "Privacy", label: "First approach" },
+  { value: "₹0", label: "To start" },
 ];
 
 function HeroChip({
@@ -69,25 +70,15 @@ export function Hero() {
               Free forever · No signup · Private by design
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
-              className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-            >
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               All Your Daily Tools in{" "}
               <AnimatedGradientText>One Place</AnimatedGradientText>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground lg:mx-0"
-            >
-              91 free tools for PDF, images, money, career & development. Fast, simple and private — your files never
-              leave your browser.
-            </motion.p>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground lg:mx-0">
+              {TOOL_COUNT} free tools for PDF, images, money, career &amp; development. Fast, simple and private — most tools
+              run in your browser, and any server-assisted processing is disclosed on the tool and in our Privacy Policy.
+            </p>
 
             <motion.div
               initial={{ opacity: 0, y: 18 }}

@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 const BOT_PATTERNS = [
   /googlebot/i,
   /bingbot/i,
@@ -72,6 +74,16 @@ export function getClientIp(request: Request): string {
   const real = request.headers.get("x-real-ip");
   if (real) return real.trim();
   return "unknown";
+}
+
+/**
+ * One-way salted hash for any IP that has to be persisted (throttle keys).
+ * The raw address stays in memory for burst detection only. Set IP_HASH_SALT
+ * in production so the hash cannot be brute-forced from the small IPv4 space.
+ */
+export function hashIp(ip: string): string {
+  const salt = process.env.IP_HASH_SALT || process.env.NEXTAUTH_SECRET || "toolpilot-ip-hash-v1";
+  return createHash("sha256").update(`${salt}|${ip}`).digest("hex").slice(0, 32);
 }
 
 export function getCountry(request: Request): string {

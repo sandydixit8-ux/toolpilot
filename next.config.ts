@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
     '/api/convert/pdf-to-docx': ['./services/document-converter/pdf-to-docx.js', './node_modules/pdfjs-dist/**/*'],
   },
   poweredByHeader: false,
+  // Build-time only: this machine has limited RAM, so generate static pages
+  // with a single worker and trade build speed for a lower memory ceiling.
+  // No effect at runtime.
+  experimental: {
+    cpus: 1,
+    staticGenerationMaxConcurrency: 1,
+    webpackMemoryOptimizations: true,
+  },
   transpilePackages: ["@ffmpeg/ffmpeg", "@ffmpeg/util"],
   images: {
     formats: ["image/avif", "image/webp"],
@@ -17,6 +25,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/tools/pdf/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/image/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/calculators/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/career/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/business/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/developer/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/ai/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/translation/:slug", destination: "/tools/:slug", permanent: true },
+      { source: "/tools/video/:slug", destination: "/tools/:slug", permanent: true },
       { source: "/tools/pdf-tools", destination: "/tools/pdf", permanent: true },
       { source: "/tools/image-tools", destination: "/tools/image", permanent: true },
       { source: "/tools/calculator-tools", destination: "/tools/calculators", permanent: true },
@@ -69,6 +85,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/how-to-calculate-income-tax-on-salary", destination: "/blog/income-tax-calculator-guide", permanent: true },
       { source: "/blog/income-tax-on-12-lakh-salary-zero-tax-new-regime", destination: "/blog/income-tax-calculator-guide", permanent: true },
       { source: "/blog/old-vs-new-tax-regime-2025-26-which-saves-more", destination: "/blog/income-tax-calculator-guide", permanent: true },
+      { source: "/blog/income-tax-calculator-fy-2025-26-old-vs-new-regime", destination: "/blog/income-tax-calculator-guide", permanent: true },
       { source: "/blog/how-emi-calculator-works", destination: "/blog/emi-calculator-guide", permanent: true },
       { source: "/blog/how-to-calculate-sip-maturity-amount", destination: "/blog/sip-calculator-guide-india", permanent: true },
       { source: "/blog/sip-vs-lump-sum-investment-strategy-2026", destination: "/blog/sip-calculator-guide-india", permanent: true },

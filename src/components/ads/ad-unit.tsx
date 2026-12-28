@@ -16,8 +16,7 @@ interface AdUnitProps {
   style?: React.CSSProperties;
 }
 
-const CONSENT_KEY = "toolpilot-cookie-consent";
-const CONSENT_EVENT = "toolpilot-consent-change";
+import { CONSENT_KEY, CONSENT_EVENT, hasConsent } from "@/lib/consent";
 
 let adsScriptPromise: Promise<void> | null = null;
 
@@ -31,15 +30,17 @@ let adsScriptPromise: Promise<void> | null = null;
 function loadAdsScript(publisherId: string): Promise<void> {
   if (adsScriptPromise) return adsScriptPromise;
   adsScriptPromise = new Promise<void>((resolve) => {
-    if (document.querySelector("script[data-toolpilot-adsense]")) {
+    // Use an id, not a custom data attribute: AdSense warns when unknown
+    // attributes are present on its bootstrap script tag.
+    if (document.getElementById("tp-adsense-script") || document.querySelector('script[src*="adsbygoogle.js?client="]')) {
       resolve();
       return;
     }
     const script = document.createElement("script");
+    script.id = "tp-adsense-script";
     script.async = true;
     script.crossOrigin = "anonymous";
     script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`;
-    script.dataset.toolpilotAdsense = "true";
     script.onload = () => resolve();
     // A blocked ad request must never leave the slot hanging.
     script.onerror = () => resolve();
@@ -49,11 +50,7 @@ function loadAdsScript(publisherId: string): Promise<void> {
 }
 
 function readConsent(): boolean {
-  try {
-    return localStorage.getItem(CONSENT_KEY) === "accepted";
-  } catch {
-    return false;
-  }
+  return hasConsent(localStorage.getItem(CONSENT_KEY), "ads");
 }
 
 export function AdUnit({ slotId, format = "auto", responsive = true, className = "", style }: AdUnitProps) {

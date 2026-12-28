@@ -5,6 +5,7 @@ import { useState, useCallback, useRef } from 'react';
 import { UploadBox } from '@/components/tools/upload-box';
 import { Download, Crop } from 'lucide-react';
 import { formatBytes } from '@/lib/utils';
+import { fitAspectRatio } from '@/lib/crop';
 
 interface CroppedResult {
   file: File;
@@ -64,16 +65,9 @@ export function ImageCropper() {
   const handleRatioSelect = (label: string, ratio: number | null) => {
     setSelectedRatio(label);
     if (ratio && imgSize.width && imgSize.height) {
-      const imgRatio = imgSize.width / imgSize.height;
-      if (ratio > imgRatio) {
-        const newW = imgSize.height * ratio;
-        setCropW(Math.min(newW, imgSize.width));
-        setCropH(imgSize.height);
-      } else {
-        const newH = imgSize.width / ratio;
-        setCropW(imgSize.width);
-        setCropH(Math.min(newH, imgSize.height));
-      }
+      const fitted = fitAspectRatio(imgSize.width, imgSize.height, ratio);
+      setCropW(fitted.width);
+      setCropH(fitted.height);
       setCropX(0);
       setCropY(0);
     }

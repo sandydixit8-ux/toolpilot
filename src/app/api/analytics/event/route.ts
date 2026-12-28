@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { analyticsEventSchema } from "@/lib/validations";
-import { getClientIp, getCountry, isBot, isBurst, IST_OFFSET_MS } from "@/lib/analytics-guard";
+import { getClientIp, getCountry, hashIp, isBot, isBurst, IST_OFFSET_MS } from "@/lib/analytics-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +11,11 @@ const DAY_CAP = 15;
 async function isOverDailyCap(ip: string): Promise<boolean> {
   try {
     const date = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
-    const id = `${ip}|${date}`;
+    const hashedIp = hashIp(ip);
+    const id = `${hashedIp}|${date}`;
     const row = await prisma.usageThrottle.upsert({
       where: { ipDate: id },
-      create: { ipDate: id, ip, date, count: 1 },
+      create: { ipDate: id, ip: hashedIp, date, count: 1 },
       update: { count: { increment: 1 } },
     });
     return row.count > DAY_CAP;
@@ -49,7 +50,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, data: { recorded: false } });
     }
 
-    const ua = request.headers.get("user-agent") || "unknown";
     const ip = getClientIp(request);
     const country = getCountry(request);
 
@@ -61,11 +61,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, data: { recorded: false } });
     }
 
+    // Never persist network identifiers in the analytics blob. The client can
+    // send arbitrary metadata, so strip identifier-like keys defensively.
+    const safeMetadata: Record<string, unknown> = { ...(metadata ?? {}) };
+    for (const key of ["ip", "ua", "userAgent", "automated"]) delete safeMetadata[key];
+
     try {
       await prisma.toolUsage.create({
         data: {
           toolSlug: page,
-          metadata: JSON.stringify({ event, ...metadata, ua, ip, country }),
+          metadata: JSON.stringify({ event, ...safeMetadata, country }),
         },
       });
     } catch (error) {

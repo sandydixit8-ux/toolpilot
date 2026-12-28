@@ -2,31 +2,7 @@
 
 import { useState } from 'react';
 import { Languages, Copy, ArrowDownUp, Loader2, ArrowLeftRight, Check } from 'lucide-react';
-
-const MAX_LIMIT_TEXT = 5000;
-
-const LANGUAGES: { code: string; name: string }[] = [
-  { code: 'en', name: 'English' },
-  { code: 'hi', name: 'Hindi' },
-  { code: 'ta', name: 'Tamil' },
-  { code: 'te', name: 'Telugu' },
-  { code: 'kn', name: 'Kannada' },
-  { code: 'ml', name: 'Malayalam' },
-  { code: 'bn', name: 'Bengali' },
-  { code: 'gu', name: 'Gujarati' },
-  { code: 'mr', name: 'Marathi' },
-  { code: 'pa', name: 'Punjabi' },
-  { code: 'ur', name: 'Urdu' },
-  { code: 'es', name: 'Spanish' },
-  { code: 'fr', name: 'French' },
-  { code: 'de', name: 'German' },
-  { code: 'ar', name: 'Arabic' },
-  { code: 'zh-CN', name: 'Chinese (Simplified)' },
-  { code: 'ja', name: 'Japanese' },
-  { code: 'ru', name: 'Russian' },
-  { code: 'pt', name: 'Portuguese' },
-  { code: 'it', name: 'Italian' },
-];
+import { MAX_TRANSLATE_CHARS, SUPPORTED_LANGUAGES as LANGUAGES } from '@/lib/translate';
 
 export function TextTranslatorTool() {
   const [text, setText] = useState('');
@@ -45,10 +21,19 @@ export function TextTranslatorTool() {
     setError('');
   };
 
+  const changeLanguage = (setter: (value: string) => void) => (value: string) => {
+    setter(value);
+    // A translation belongs to the pair it was produced for; showing it under
+    // a different target would mislabel the result.
+    setTranslated('');
+    setError('');
+  };
+
   const handleTranslate = async () => {
     if (!text.trim()) return;
     setLoading(true);
     setError('');
+    setTranslated('');
 
     try {
       const response = await fetch('/api/translate', {
@@ -82,6 +67,7 @@ export function TextTranslatorTool() {
 
   const sourceLabel = LANGUAGES.find((l) => l.code === sourceLang)?.name || sourceLang;
   const targetLabel = LANGUAGES.find((l) => l.code === targetLang)?.name || targetLang;
+  const sameLanguage = sourceLang === targetLang;
 
   return (
     <div className="card">
@@ -96,7 +82,7 @@ export function TextTranslatorTool() {
         <div className="flex items-center gap-2">
           <select
             value={sourceLang}
-            onChange={(e) => setSourceLang(e.target.value)}
+            onChange={(e) => changeLanguage(setSourceLang)(e.target.value)}
             className="input flex-1"
             aria-label="Source language"
           >
@@ -114,7 +100,7 @@ export function TextTranslatorTool() {
           </button>
           <select
             value={targetLang}
-            onChange={(e) => setTargetLang(e.target.value)}
+            onChange={(e) => changeLanguage(setTargetLang)(e.target.value)}
             className="input flex-1"
             aria-label="Target language"
           >
@@ -130,12 +116,13 @@ export function TextTranslatorTool() {
               <label className="text-xs font-medium text-gray-500 dark:text-gray-400">
                 {sourceLabel}
               </label>
-              <span className="text-xs text-gray-400">{text.length} chars</span>
+              <span className="text-xs text-gray-400">{text.length} / {MAX_TRANSLATE_CHARS}</span>
             </div>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={5}
+              maxLength={MAX_TRANSLATE_CHARS}
               placeholder="Enter text to translate..."
               className="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
             />
@@ -172,9 +159,15 @@ export function TextTranslatorTool() {
 
         {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
+        {sameLanguage && !error && (
+          <p className="text-sm text-amber-600 dark:text-amber-400">
+            Choose two different languages — the source and target are both {sourceLabel}.
+          </p>
+        )}
+
         <button
           onClick={handleTranslate}
-          disabled={loading || !text.trim()}
+          disabled={loading || !text.trim() || sameLanguage}
           className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
         >
           {loading ? (
@@ -191,8 +184,10 @@ export function TextTranslatorTool() {
         </button>
 
         <div className="rounded-lg bg-blue-50 p-4 text-xs text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">
-          <strong>Note:</strong> Free translation supports up to {MAX_LIMIT_TEXT} characters per
+          <strong>Note:</strong> Free translation supports up to {MAX_TRANSLATE_CHARS} characters per
           request across {LANGUAGES.length} languages. Works best for shorter sentences and paragraphs.
+          Machine translation can miss nuance, so check important text before relying on it. Your text
+          is sent to a translation service to be translated and is not stored by ToolPilot.
         </div>
       </div>
     </div>

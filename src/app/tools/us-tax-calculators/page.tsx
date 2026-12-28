@@ -99,6 +99,7 @@ export default function UsTaxHubPage() {
           question="What are the best free US tax calculators?"
           answer="ToolPilot offers three free US tax calculators for 2025: the US Income Tax Calculator estimates federal tax from your income and filing status, the Self-Employment Tax Calculator works out Social Security and Medicare on freelance profit, and the Paycheck Calculator shows take-home pay after federal, FICA and state tax. All run in your browser with no signup."
           lastReviewed={SITE_LAST_REVIEWED}
+        canonicalUrl={`${SITE_URL}/tools/us-tax-calculators`}
         />
 
         <section className="mt-8 grid gap-4 sm:grid-cols-1">

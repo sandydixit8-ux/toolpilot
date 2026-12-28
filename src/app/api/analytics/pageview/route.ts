@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getClientIp, getCountry, isBot, istDateKey } from "@/lib/analytics-guard";
+import { getClientIp, getCountry, hashIp, isBot, istDateKey } from "@/lib/analytics-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +32,11 @@ function isBurst(ip: string): boolean {
 async function isOverDailyCap(ip: string): Promise<boolean> {
   try {
     const date = istDateKey();
-    const id = `${ip}|${date}|pv`;
+    const hashedIp = hashIp(ip);
+    const id = `${hashedIp}|${date}|pv`;
     const row = await prisma.usageThrottle.upsert({
       where: { ipDate: id },
-      create: { ipDate: id, ip, date, count: 1 },
+      create: { ipDate: id, ip: hashedIp, date, count: 1 },
       update: { count: { increment: 1 } },
     });
     return row.count > DAY_CAP;
@@ -73,10 +74,22 @@ export async function POST(request: Request) {
     }
 
     const path = parsed.data.path.split("?")[0].slice(0, 300);
+    // Keep only origin + path. Referrer query strings can carry search terms,
+    // email addresses or tokens and are not needed for traffic attribution.
+    let referrer: string | null = null;
+    if (parsed.data.referrer) {
+      try {
+        const url = new URL(parsed.data.referrer);
+        referrer = `${url.origin}${url.pathname}`.slice(0, 500);
+      } catch {
+        referrer = null;
+      }
+    }
+
     await prisma.pageView.create({
       data: {
         path,
-        referrer: parsed.data.referrer ? parsed.data.referrer.slice(0, 500) : null,
+        referrer,
         country: getCountry(request),
       },
     });

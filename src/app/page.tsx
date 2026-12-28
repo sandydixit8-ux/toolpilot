@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 import { isBlogIndexable } from "@/lib/indexing";
+import { allTools, getToolBySlug } from "@/config/tools";
 import { BannerAd, InArticleAd } from "@/components/ads/ad-banner";
 import { AffiliatePromo } from "@/components/revenue/affiliate-promo";
 import { getGeneralAffiliates } from "@/lib/affiliates";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
   title: `${SITE_NAME} – Free Online Tools for Work, Money, Career & Everyday Life`,
   description:
-    "91+ free online tools — PDF converters and compressors, image resizers, income tax and EMI calculators, resume and ATS checkers, and more. Free, no signup, no install.",
+    `${allTools.length}+ free online tools - PDF converters and compressors, image resizers, income tax and EMI calculators, resume and ATS checkers, and more. Free, no signup, no install.`,
 };
 
 export const revalidate = 900;
@@ -54,7 +55,7 @@ export default async function HomePage() {
   const faqs = [
     { q: "Are all tools really free?", a: "Yes, all our tools are completely free to use. No hidden charges or premium plans required." },
     { q: "Do I need to create an account?", a: "No, most tools work without registration. You can use them instantly." },
-    { q: "Is my data safe?", a: "Yes, we prioritize privacy. Browser-based tools process data locally — it never leaves your device." },
+    { q: "Is my data safe?", a: "Most tools run in your browser, so your files stay on your device. A few tools use a server to do the work; those are listed in our Privacy Policy." },
     { q: "Can I use these tools on mobile?", a: "Absolutely. All tools are fully responsive and work great on phones, tablets, and desktops." },
   ];
 
@@ -84,6 +85,31 @@ export default async function HomePage() {
       <CategoryGrid />
 
       <PopularGrid />
+
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold text-foreground">Widely used right now</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Straight to the tools people open most often</p>
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            "resume-jd-matcher",
+            "quotation-generator",
+            "compound-interest-calculator",
+            "ai-text-summarizer",
+            "experience-calculator",
+            "pdf-to-word",
+          ].map((slug) => {
+            const tool = getToolBySlug(slug);
+            if (!tool) return null;
+            return (
+              <Link key={slug} href={`/tools/${slug}`} className="card card-morph block p-4">
+                <p className="text-xs font-medium text-blue-400">{tool.category}</p>
+                <h3 className="mt-1 font-semibold text-foreground">{tool.name}</h3>
+                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{tool.description}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
       <InArticleAd slotId={ADS.home.midArticle} />
 
@@ -157,6 +183,7 @@ export default async function HomePage() {
             rating: a.rating,
             badge: a.badge,
           }))}
+          tracking={{ source: "home", path: "/" }}
         />
       </div>
 

@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, TrendingUp } from "lucide-react";
 import { gaEvent } from "@/lib/analytics";
+import { hasConsent } from "@/lib/consent";
 
 interface AffiliateItem {
   name: string;
@@ -30,6 +31,8 @@ function trackClick(item: AffiliateItem, tracking?: { source: string; path?: str
     source: tracking?.source || "",
     page_path: tracking?.path || "",
   });
+  // Affiliate attribution is optional: only record it after consent.
+  if (!hasConsent(window.localStorage.getItem("toolpilot-cookie-consent"), "affiliate")) return;
   try {
     const payload = JSON.stringify({
       product: item.name,

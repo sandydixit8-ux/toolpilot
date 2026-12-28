@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsent } from "@/components/ui/cookie-consent";
+import { FundingChoices } from "@/components/consent/funding-choices";
 import { ConverterWarmer } from "@/components/converter-warmer";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { Analytics } from "@/components/analytics/analytics";
@@ -16,8 +17,6 @@ import { ADS, ADS_ENABLED, ADSENSE_PUBLISHER_ID } from "@/config/ads";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   title: {
@@ -60,19 +59,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {ADS_ENABLED && ADSENSE_PUBLISHER_ID && (
           <>
             <meta name="google-adsense-account" content={ADSENSE_PUBLISHER_ID} />
+            {/* AdSense/GA scripts load only after consent + viewport/interaction.
+                Avoid extra preconnects on first paint (Lighthouse warns >4). */}
             <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-            <link rel="preconnect" href="https://adservice.google.com" crossOrigin="anonymous" />
-            {/* adsbygoogle.js (~145 KB) is injected by AdUnit once a slot nears
-                the viewport and cookie consent is given, so it stays off the
-                critical path for first paint. */}
           </>
         )}
-        {GA_ID && (
-          <>
-            <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-            <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
-          </>
-        )}
+        {/* Google Consent Mode v2 defaults: must run before any Google tag.
+            Values are updated on every consent change (see src/lib/consent.ts). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ window.dataLayer.push(arguments); }
+                window.gtag = gtag;
+                gtag('consent', 'default', {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                  analytics_storage: 'denied'
+                });
+              })();
+            `,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -95,7 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <OrganizationSchema />
         <WebsiteSchema />
-        <link rel="preconnect" href="https://utt.impactcdn.com" crossOrigin="anonymous" />
       </head>
       <body className={`${inter.variable} min-h-screen bg-background text-foreground antialiased`}>
         <Providers>
@@ -107,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PageViewTracker />
             <Analytics />
             <CookieConsent />
+            {ADS_ENABLED && <FundingChoices />}
             <TipJar />
             {ADS_ENABLED && ADS.anchor && <AnchorAd slotId={ADS.anchor} />}
           </I18nProvider>

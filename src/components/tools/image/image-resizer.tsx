@@ -187,6 +187,7 @@ export function ImageResizer() {
               </div>
               <button
                 onClick={() => handleDownload(result)}
+                aria-label={`Download ${result.file.name}`}
                 className="shrink-0 rounded-lg bg-brand-500 p-2 text-white hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-700"
               >
                 <Download className="h-4 w-4" />

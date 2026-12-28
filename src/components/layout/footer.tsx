@@ -4,13 +4,16 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
 import { CATEGORIES } from "@/lib/constants";
+import { withUtm } from "@/lib/utils";
 import { allTools } from "@/config/tools";
 import { Button } from "@/components/ui/button";
+import { CookieSettingsButton } from "@/components/ui/cookie-consent";
 import { Input } from "@/components/ui/input";
 import { CheckCircle, Facebook, Instagram, Twitter, Youtube, Linkedin } from "lucide-react";
 
 const companyLinks = [
   { label: "About", href: "/about" },
+  { label: "Author", href: "/author/sandy-dixit" },
   { label: "Contact", href: "/contact" },
   { label: "Blog", href: "/blog" },
 ];
@@ -33,6 +36,7 @@ const socialLinks = [
 
 export function Footer() {
   const [email, setEmail] = useState("");
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
 
   const catCounts = useMemo(() => {
@@ -43,13 +47,13 @@ export function Footer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || !ageConfirmed) return;
     setStatus("submitting");
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ageConfirmed }),
       });
       const data = await res.json();
       if (data.success) {
@@ -79,14 +83,15 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              {allTools.length}+ free online tools for work, money, career & everyday life. Private by design — files
-              and data stay in your browser.
+              {allTools.length}+ free online tools for work, money, career &amp; everyday life. Privacy-first: most tools
+              process data in your browser. Some features may use secure server-side or third-party processing where needed —
+              see our Privacy Policy for details.
             </p>
             <div className="mt-4 flex gap-2">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
-                  href={link.href}
+                  href={withUtm(link.href, { source: "toolpilotpro.in", medium: "outbound-social", campaign: "footer" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
@@ -118,33 +123,46 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-foreground">Company</h3>
-            <ul className="space-y-2">
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-blue-400"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h3 className="mb-3 mt-6 text-sm font-semibold text-foreground">Legal</h3>
-            <ul className="space-y-2">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-blue-400"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="grid grid-cols-2 gap-x-6">
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-foreground">Company</h3>
+              <ul className="space-y-2">
+                {companyLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-blue-400"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-foreground">Legal</h3>
+              <ul className="space-y-2">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-blue-400"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <CookieSettingsButton className="transition-colors hover:text-blue-400" />
+                <Link
+                  href="/contact#grievance"
+                  className="block transition-colors hover:text-blue-400"
+                >
+                  Grievance Officer
+                </Link>
+              </p>
+            </div>
           </div>
 
           <div>
@@ -156,18 +174,36 @@ export function Footer() {
                 Subscribed!
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex gap-2">
-                <Input
-                  type="email"
-                  placeholder="you@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="h-9 text-sm"
-                />
-                <Button type="submit" size="sm" disabled={status === "submitting"}>
-                  {status === "submitting" ? "..." : "Subscribe"}
-                </Button>
+              <form onSubmit={handleSubmit} className="space-y-2">
+                <div className="flex gap-2">
+                  <Input
+                    type="email"
+                    placeholder="you@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="h-9 text-sm"
+                  />
+                  <Button type="submit" size="sm" disabled={status === "submitting" || !ageConfirmed}>
+                    {status === "submitting" ? "..." : "Subscribe"}
+                  </Button>
+                </div>
+                <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={ageConfirmed}
+                    onChange={(e) => setAgeConfirmed(e.target.checked)}
+                    required
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  />
+                  <span>
+                    I am 18 or older and agree to the{" "}
+                    <Link href="/privacy" className="underline hover:text-blue-400">
+                      Privacy Policy
+                    </Link>
+                    . Unsubscribe anytime.
+                  </span>
+                </label>
               </form>
             )}
           </div>

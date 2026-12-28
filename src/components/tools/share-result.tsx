@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Share2, Copy, Check, MessageCircle, Send, Twitter } from "lucide-react";
+import { withUtm } from "@/lib/utils";
 
 interface ShareResultProps {
   message: string;
@@ -11,7 +12,9 @@ interface ShareResultProps {
 
 export function ShareResult({ message, url, title = "ToolPilot" }: ShareResultProps) {
   const [copied, setCopied] = useState(false);
-  const target = url || (typeof window !== "undefined" ? window.location.href : "");
+  const base = url || (typeof window !== "undefined" ? window.location.href : "");
+  // Tag shared links so referrals from WhatsApp/Telegram/X are not lost in "direct".
+  const target = withUtm(base, { source: "toolpilotpro.in", medium: "social-share", campaign: "tool-result" });
   const text = `${message} ${target}`;
 
   const copy = async () => {

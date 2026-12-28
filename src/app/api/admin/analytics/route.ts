@@ -91,7 +91,9 @@ export async function GET() {
       `,
       prisma.pageView.count(),
       prisma.$queryRaw<{ date: string; count: number }[]>`
-        SELECT to_char("createdAt" AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM-DD') AS date,
+        -- createdAt is a timestamp without time zone holding UTC wall time.
+-- AT TIME ZONE would interpret it as IST and shift it 5h30m backwards.
+SELECT to_char("createdAt" + INTERVAL '5 hours 30 minutes', 'YYYY-MM-DD') AS date,
                COUNT(*)::int AS count
         FROM "PageView"
         WHERE "createdAt" > NOW() - INTERVAL '30 days'

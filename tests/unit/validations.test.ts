@@ -39,12 +39,17 @@ describe("contactSchema", () => {
 });
 
 describe("newsletterSchema", () => {
-  it("accepts valid email", () => {
-    expect(newsletterSchema.safeParse({ email: "test@example.com" }).success).toBe(true);
+  it("accepts valid email with age confirmation", () => {
+    expect(newsletterSchema.safeParse({ email: "test@example.com", ageConfirmed: true }).success).toBe(true);
   });
 
   it("rejects invalid email", () => {
-    expect(newsletterSchema.safeParse({ email: "bad" }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "bad", ageConfirmed: true }).success).toBe(false);
+  });
+
+  it("rejects missing age confirmation", () => {
+    expect(newsletterSchema.safeParse({ email: "test@example.com" }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "test@example.com", ageConfirmed: false }).success).toBe(false);
   });
 });
 

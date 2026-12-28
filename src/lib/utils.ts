@@ -34,6 +34,22 @@ export function getSiteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "https://www.toolpilotpro.in";
 }
 
+/** Append UTM parameters to a URL without breaking an existing query string. */
+export function withUtm(
+  url: string,
+  params: { source: string; medium: string; campaign: string }
+): string {
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("utm_source", params.source);
+    parsed.searchParams.set("utm_medium", params.medium);
+    parsed.searchParams.set("utm_campaign", params.campaign);
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 export function formatBytes(bytes: number, decimals = 2): string {
   if (bytes === 0) return "0 Bytes";
   const k = 1024;

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Script from "next/script";
-import { CONSENT_KEY, CONSENT_EVENT } from "@/components/ui/cookie-consent";
+import { CONSENT_KEY, CONSENT_EVENT, applyConsentMode, hasConsent, parseConsent } from "@/lib/consent";
 
 declare global {
   interface Window {
@@ -65,11 +64,15 @@ function loadImpactAffiliate() {
 export function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
-  const [allowed, setAllowed] = useState(false);
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
+  const [affiliateAllowed, setAffiliateAllowed] = useState(false);
 
   useEffect(() => {
     const check = () => {
-      if (localStorage.getItem(CONSENT_KEY) === "accepted") setAllowed(true);
+      const raw = localStorage.getItem(CONSENT_KEY);
+      setAnalyticsAllowed(hasConsent(raw, "analytics"));
+      setAffiliateAllowed(hasConsent(raw, "affiliate"));
+      applyConsentMode(parseConsent(raw));
     };
     check();
     window.addEventListener(CONSENT_EVENT, check);
@@ -77,11 +80,12 @@ export function Analytics() {
   }, []);
 
   useEffect(() => {
-    if (!allowed) return;
-    if (gaId) loadGoogleAnalytics(gaId);
-    if (clarityId) loadClarity(clarityId);
-    loadImpactAffiliate();
-  }, [allowed, gaId, clarityId]);
+    if (analyticsAllowed) {
+      if (gaId) loadGoogleAnalytics(gaId);
+      if (clarityId) loadClarity(clarityId);
+    }
+    if (affiliateAllowed) loadImpactAffiliate();
+  }, [analyticsAllowed, affiliateAllowed, gaId, clarityId]);
 
   return null;
 }

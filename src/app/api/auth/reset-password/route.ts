@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       data: { used: true },
     });
 
-    console.log(`Password reset successful for: ${resetToken.email}`);
+    console.log("[PASSWORD RESET] Password updated successfully");
 
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -36,7 +36,13 @@ export async function POST(request: Request) {
     if (existing) {
       await prisma.newsletterSubscriber.update({
         where: { email },
-        data: { token, tokenSentAt: new Date(), confirmed: false },
+        data: {
+          token,
+          tokenSentAt: new Date(),
+          confirmed: false,
+          // A previous unsubscribe is cleared only by a fresh double opt-in.
+          unsubscribedAt: null,
+        },
       });
     } else {
       await prisma.newsletterSubscriber.create({

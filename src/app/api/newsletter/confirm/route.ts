@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -25,7 +26,15 @@ export async function GET(request: Request) {
 
     await prisma.newsletterSubscriber.update({
       where: { id: sub.id },
-      data: { confirmed: true, confirmedAt: new Date(), token: null },
+      data: {
+        confirmed: true,
+        confirmedAt: new Date(),
+        token: null,
+        // A separate, long-lived token so every campaign can offer one-click
+        // unsubscribe without reusing the confirmation token.
+        unsubscribeToken: randomBytes(24).toString("hex"),
+        unsubscribedAt: null,
+      },
     });
 
     return new NextResponse(emailPage(true, ""), {

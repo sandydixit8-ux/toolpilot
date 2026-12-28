@@ -20,6 +20,7 @@ model User {
   favorites     FavoriteTool[]
   history       ToolUsage[]
   calculations  CalculationHistory[]
+  sizingProjects SizingProject[]
   leads         Lead[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
@@ -266,15 +267,18 @@ model ContactSubmission {
 }
 
 model NewsletterSubscriber {
-  id          String    @id @default(cuid())
-  email       String    @unique
-  confirmed   Boolean   @default(false)
-  token       String?
-  tokenSentAt DateTime?
-  confirmedAt DateTime?
-  createdAt   DateTime  @default(now())
+  id               String    @id @default(cuid())
+  email            String    @unique
+  confirmed        Boolean   @default(false)
+  token            String?
+  tokenSentAt      DateTime?
+  confirmedAt      DateTime?
+  unsubscribeToken String?   @unique
+  unsubscribedAt   DateTime?
+  createdAt        DateTime  @default(now())
 
   @@index([token])
+  @@index([unsubscribeToken])
 }
 
 model NewsletterCampaign {
@@ -364,4 +368,31 @@ model PageView {
 
   @@index([createdAt])
   @@index([path, createdAt])
+}
+
+/// A saved ServerSizer assessment. The normalized input is the source of truth;
+/// headline metrics are denormalized so the project list never has to parse or
+/// re-run the engine. Soft delete via `status = "ARCHIVED"`.
+model SizingProject {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  application String
+  organization String?
+  industry    String?
+  category    String?
+  inputJson   String
+  peakConcurrentUsers Int   @default(0)
+  peakRps     Float    @default(0)
+  cpuCores    Int      @default(0)
+  instances   Int      @default(0)
+  monthlyCost Float    @default(0)
+  currency    String   @default("USD")
+  status      String   @default("ACTIVE")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+  @@index([userId, status])
 }
