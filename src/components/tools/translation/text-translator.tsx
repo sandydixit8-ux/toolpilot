@@ -184,10 +184,13 @@ export function TextTranslatorTool() {
         </button>
 
         <div className="rounded-lg bg-blue-50 p-4 text-xs text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">
-          <strong>Note:</strong> Free translation supports up to {MAX_TRANSLATE_CHARS} characters per
-          request across {LANGUAGES.length} languages. Works best for shorter sentences and paragraphs.
-          Machine translation can miss nuance, so check important text before relying on it. Your text
-          is sent to a translation service to be translated and is not stored by ToolPilot.
+          <strong>Privacy note:</strong> Translation supports up to {MAX_TRANSLATE_CHARS} characters per
+          request across {LANGUAGES.length} languages. Your text is sent to ToolPilot&apos;s server and
+          forwarded to Google Translate; MyMemory may be used as a fallback. ToolPilot does not
+          intentionally store translation text, but external providers have their own data-handling
+          policies. Do not submit confidential or sensitive information. Machine translation can miss
+          nuance, so review important text before relying on it. See our{" "}
+          <a href="/privacy" className="underline">Privacy Policy</a>.
         </div>
       </div>
     </div>

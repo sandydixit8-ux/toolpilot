@@ -352,7 +352,7 @@ export default async function SlugPage({ params }: Props) {
               />
             )}
             <ToolRenderer slug={tool.slug} />
-            <TrustBadges />
+            <TrustBadges processingType={tool.processingType} />
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">About this tool</h2>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{tool.longDescription}</p>
@@ -418,6 +418,11 @@ export default async function SlugPage({ params }: Props) {
                     <Lock className="h-4 w-4 text-blue-500 shrink-0" /> Processes locally in your browser
                   </li>
                 )}
+                {tool.processingType === "server" && (
+                  <li className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+                    <Lock className="h-4 w-4 text-blue-500 shrink-0" /> {tool.categorySlug === "translation" ? "Text is sent to a translation provider" : "Submitted data is sent for processing"}
+                  </li>
+                )}
                 <li className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                   <CheckCircle className="h-4 w-4 text-green-500 shrink-0" /> Works on all devices
                 </li>
@@ -428,7 +433,9 @@ export default async function SlugPage({ params }: Props) {
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                 {tool.processingType === "browser"
                   ? "Your data is processed entirely in your browser and never sent to our servers. We have no access to your files or data."
-                  : "Files are processed securely and automatically deleted after processing. We do not store or share your data."}
+                  : tool.processingType === "server"
+                    ? "Text you submit is sent to ToolPilot's server and forwarded to Google Translate; MyMemory may be used as a fallback. ToolPilot does not intentionally store translation text. External providers' handling is governed by their own policies. Do not submit confidential or sensitive information. See the Privacy Policy for details."
+                    : "Files are processed securely and automatically deleted after processing. We do not store or share your data."}
               </p>
             </section>
             {allFaqs.length > 0 && <FAQSection faqs={allFaqs} />}

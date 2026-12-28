@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getToolsByCategory, getFeaturedTools, getPopularTools } from "@/config/tools";
+import { getToolsByCategory, getFeaturedTools, getPopularTools, getToolBySlug } from "@/config/tools";
 
 describe("tools config", () => {
   it("returns tools for each category", () => {
@@ -13,6 +13,19 @@ describe("tools config", () => {
         expect(tool.name).toBeTruthy();
       }
     }
+  });
+
+  it("marks the text translator as server-processed and explains provider disclosure", () => {
+    const translator = getToolBySlug("text-translator");
+    expect(translator?.processingType).toBe("server");
+    expect(translator?.longDescription).toContain("external translation providers");
+    expect(translator?.faqs.some((faq) => faq.answer.includes("Google Translate"))).toBe(true);
+  });
+
+  it("avoids claiming one official Sarkari resume format", () => {
+    const resume = getToolBySlug("sarkari-resume-template");
+    expect(resume?.longDescription).toContain("Requirements vary by post and recruiting authority");
+    expect(resume?.longDescription).not.toContain("expected by recruiting agencies");
   });
 
   it("returns featured tools", () => {

@@ -8,13 +8,16 @@ type Props = {
 
 export function TrustBadges({ processingType = "browser" }: Props) {
   const isBrowser = processingType === "browser";
+  const isServer = processingType === "server";
   const badges = [
     {
       icon: Shield,
       label: "Privacy-first",
       description: isBrowser
         ? "This tool runs in your browser"
-        : "Secure handling; see Privacy Policy for details",
+        : isServer
+          ? "Submitted data is sent for processing"
+          : "Secure handling; see Privacy Policy for details",
       color: "text-green-600 dark:text-green-400",
       bg: "bg-green-50 dark:bg-green-950/20",
     },
@@ -30,7 +33,9 @@ export function TrustBadges({ processingType = "browser" }: Props) {
       label: isBrowser ? "No file upload" : "Limited processing",
       description: isBrowser
         ? "Your files stay on your device"
-        : "Only needed data is sent for processing",
+        : isServer
+          ? "Submitted data leaves your device"
+          : "Only needed data is sent for processing",
       color: "text-orange-600 dark:text-orange-400",
       bg: "bg-orange-50 dark:bg-orange-950/20",
     },

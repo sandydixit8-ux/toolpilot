@@ -19,6 +19,8 @@ function generatedProsCons(tool: ToolConfig): ProsCons {
 
   if (browser) {
     pros.push(`Processes ${pronoun(tool)} entirely in your browser, so nothing is ever uploaded to a server`);
+  } else if (tool.processingType === "server" && tool.categorySlug === "translation") {
+    pros.push(`Sends only the text needed for translation to external providers; see the Privacy Policy for details`);
   } else {
     pros.push(`Files are processed securely and deleted automatically right after conversion`);
   }
@@ -33,6 +35,8 @@ function generatedProsCons(tool: ToolConfig): ProsCons {
   if (browser) {
     cons.push(`Requires a modern browser with JavaScript enabled`);
     cons.push(`Very large files may take noticeably longer to process`);
+  } else if (tool.processingType === "server" && tool.categorySlug === "translation") {
+    cons.push(`Requires an internet connection; submitted text is processed by external translation providers`);
   } else {
     cons.push(`Requires an internet connection while the file is uploaded and processed`);
     cons.push(`Very large files may take longer to upload and finish`);
