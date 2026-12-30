@@ -44,8 +44,8 @@ export function GstCalculatorTool() {
 
         <div>
           <label className="label">GST Rate (%)</label>
-          <div className="mt-2 grid grid-cols-4 gap-2">
-            {['5', '12', '18', '28'].map((r) => (
+          <div className="mt-2 grid grid-cols-5 gap-2">
+            {['0', '5', '12', '18', '28'].map((r) => (
               <button
                 key={r}
                 onClick={() => setRate(r)}

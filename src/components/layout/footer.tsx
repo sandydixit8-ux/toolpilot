@@ -83,7 +83,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              {allTools.length}+ free online tools for work, money, career &amp; everyday life. Privacy-first: most tools
+              {allTools.length} free online tools for work, money, career &amp; everyday life. Privacy-first: most tools
               process data in your browser. Some features may use secure server-side or third-party processing where needed —
               see our Privacy Policy for details.
             </p>

@@ -12,7 +12,7 @@ const claims = [
   {
     icon: <Shield className="h-5 w-5" />,
     label: "Privacy First",
-    desc: "Files never leave your device",
+    desc: "Local browser processing",
   },
   {
     icon: <Smartphone className="h-5 w-5" />,

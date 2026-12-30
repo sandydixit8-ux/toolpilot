@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
   title: `${SITE_NAME} – Free Online Tools for Work, Money, Career & Everyday Life`,
   description:
-    `${allTools.length}+ free online tools - PDF converters and compressors, image resizers, income tax and EMI calculators, resume and ATS checkers, and more. Free, no signup, no install.`,
+    `${allTools.length} free online tools - PDF converters and compressors, image resizers, income tax and EMI calculators, resume and ATS checkers, and more. Free, no signup, no install.`,
 };
 
 export const revalidate = 900;

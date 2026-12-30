@@ -82,7 +82,7 @@ export default function AboutPage() {
           — without creating an account or entering credit card details.
         </p>
         <p>
-          So we built it. ToolPilot launched with a handful of tools and has grown to over{" "}
+          So we built it. ToolPilot launched with a handful of tools and has grown to{" "}
           {allTools.length} free online tools across {CATEGORIES.length} categories. Every tool runs
           directly in your browser whenever possible; for those browser-based tools your files do not leave your device. A few document-conversion and translation tools are processed elsewhere, as described in our Privacy Policy.
         </p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
 
         <h2>Our Tools</h2>
         <p>
-          We offer {allTools.length}+ tools across {CATEGORIES.length} categories:
+          We offer {allTools.length} tools across {CATEGORIES.length} categories:
         </p>
         <ul>
           {CATEGORIES.map((cat) => (

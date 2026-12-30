@@ -55,7 +55,7 @@ export default async function ToolsPage({ searchParams }: Props) {
       <p className="text-gray-500 dark:text-gray-400 mb-8">
         {query
           ? `${results.length} tool${results.length === 1 ? "" : "s"} found`
-          : `Browse ${allTools.length}+ free online tools organized by category`}
+          : `Browse ${allTools.length} free online tools organized by category`}
       </p>
 
       <BannerAd slotId={ADS.toolsList} className="mb-8" />

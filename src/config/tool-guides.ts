@@ -481,6 +481,125 @@ GST is usually rounded to the nearest rupee on the invoice, and small difference
     ],
   },
 
+  "income-tax-calculator": {
+    markdown: `## How income tax is worked out in India
+
+Indian income tax is charged on total income at slab rates, then reduced by rebates and increased by a 4% health and education cess. For FY 2025-26 a salaried employee has two choices: the old regime with its familiar slabs and a long list of deductions, or the new regime with gentler slabs, a larger standard deduction and almost no deductions. The calculator compares both side by side using the same gross income, so you can see which one produces the smaller tax bill.
+
+## New regime slabs
+
+The new regime gives a standard deduction of ₹75,000 and taxes the rest in slabs: nil up to ₹4 lakh, 5% from ₹4–8 lakh, 10% from ₹8–12 lakh, 15% from ₹12–16 lakh, 20% from ₹16–20 lakh, 25% from ₹20–24 lakh, and 30% above ₹24 lakh. A resident individual with taxable income up to ₹12 lakh can claim a rebate under section 87A of up to ₹60,000, which brings the tax to zero. Because the standard deduction is applied first, a salaried person with gross income up to ₹12.75 lakh can pay no tax under the new regime.
+
+## Old regime slabs and deductions
+
+The old regime keeps the ₹50,000 standard deduction and slabs of 5% from ₹2.5–5 lakh, 20% from ₹5–10 lakh and 30% above ₹10 lakh. Taxable income up to ₹5 lakh gets a rebate of up to ₹12,500. What makes the old regime attractive is the deduction list: section 80C investments up to ₹1.5 lakh, 80D health insurance premiums, HRA exemption, home loan interest and more. Enter the total you can legitimately claim in the deductions field.
+
+## A worked comparison
+
+Take a gross salary of ₹15 lakh with ₹2 lakh of deductions available under the old regime.
+
+| | Old regime | New regime |
+| --- | --- | --- |
+| Gross income | ₹15,00,000 | ₹15,00,000 |
+| Standard deduction | ₹50,000 | ₹75,000 |
+| Other deductions | ₹2,00,000 | Not allowed |
+| Taxable income | ₹12,50,000 | ₹14,25,000 |
+| Tax before cess | ₹1,87,500 | ₹93,750 |
+| Cess (4%) | ₹7,500 | ₹3,750 |
+| Total tax | ₹1,95,000 | ₹97,500 |
+
+Even with ₹2 lakh of deductions, the new regime wins comfortably because its slabs are much gentler. The old regime only catches up when total deductions are large — for example, a home loan plus 80C plus HRA.
+
+## What the estimate leaves out
+
+The calculator covers salary income, the standard deduction, rebate, cess and the deductions you type in. It does not add surcharge on very high incomes, special-rate income such as capital gains, or interest for late filing. Treat the result as a planning estimate, not a substitute for the official utility or a tax professional. Use the [Salary Calculator](/tools/salary-calculator) to see how tax affects monthly take-home pay, and the [GST Calculator](/tools/gst-calculator) for indirect tax.`,
+    faqs: [
+      {
+        question: "Is the new regime really zero tax up to ₹12 lakh?",
+        answer:
+          "Up to ₹12 lakh of taxable income for a resident individual, thanks to the section 87A rebate. Because the ₹75,000 standard deduction is subtracted first, a salaried person earning up to ₹12.75 lakh gross can have zero tax. The rebate does not apply to special-rate income such as capital gains.",
+      },
+      {
+        question: "Do I lose all deductions in the new regime?",
+        answer:
+          "Most are unavailable, including 80C, 80D and HRA. The standard deduction and the employer's NPS contribution under section 80CCD(2) are among the few that remain.",
+      },
+      {
+        question: "Which regime should I choose?",
+        answer:
+          "Choose the one with the lower total tax. Compare using your expected income and deductions; salaried employees can switch each year when filing.",
+      },
+      {
+        question: "Is the 4% cess included?",
+        answer:
+          "Yes. Health and education cess at 4% of the tax is added after the rebate, and the effective rate shown reflects the total.",
+      },
+    ],
+  },
+
+  "salary-calculator": {
+    markdown: `## From CTC to in-hand salary
+
+CTC, or Cost to Company, is what the employer budgets for your role for a year. It is not what reaches your bank account. In-hand salary is CTC minus the employee-side deductions — provident fund, professional tax, ESI where it applies, and income tax. The gap is often 15–25% of CTC, which is why two offers with the same CTC can feel very different.
+
+## How the calculator builds the number
+
+Enter annual CTC, the share of it that is basic salary (usually 40–50%), and the tax regime. The calculator then:
+
+1. Works out annual basic salary.
+2. Deducts employee provident fund at 12% of basic, capped at the statutory wage ceiling of ₹1.8 lakh basic used in the tool.
+3. Deducts ESI at 0.75% when annual CTC is within the ₹2.52 lakh ESI wage limit.
+4. Deducts professional tax of ₹2,400 a year.
+5. Calculates income tax on CTC after the standard deduction and professional tax, with the section 87A rebate where eligible.
+6. Divides the remainder by twelve for monthly in-hand pay.
+
+## Worked example
+
+Take a CTC of ₹12,00,000 with basic at 50% and the new regime.
+
+| Item | Annual amount |
+| --- | --- |
+| CTC | ₹12,00,000 |
+| Employee PF (12% of ₹1.8 lakh) | ₹21,600 |
+| Professional tax | ₹2,400 |
+| Taxable income (CTC − ₹75,000 − ₹2,400) | ₹11,22,600 |
+| Income tax after 87A rebate | ₹0 |
+| Annual in-hand | ₹11,76,000 |
+| Monthly in-hand | ₹98,000 |
+
+Taxable income stays under ₹12 lakh, so the rebate wipes out the tax. An employee with the same CTC but a higher basic or the old regime can see a different result.
+
+## Where your estimate may differ from your payslip
+
+The calculator is a planning estimate and simplifies several things. PF is capped at the statutory ceiling, while many employers contribute on the full basic, which lowers in-hand a little further. Actual professional tax varies by state. Employer PF and gratuity sit inside CTC but are not part of your monthly gross. Other components such as HRA, variable pay, a joining bonus and meal benefits also change the tax. For an exact figure use your payslip; for comparing offers or checking whether a hike beats inflation, this estimate is enough.
+
+## Comparing two offers
+
+Run each offer through the same regime and basic percentage. The higher CTC is not always the higher in-hand pay: an offer with a large variable component or a higher basic can deduct more PF. Use the [Income Tax Calculator](/tools/income-tax-calculator) to compare regimes in detail and the [EMI Calculator](/tools/emi-calculator) to check how much of the monthly take-home a loan will absorb.`,
+    faqs: [
+      {
+        question: "Does a higher CTC always mean higher in-hand salary?",
+        answer:
+          "Usually, but not always. Basic salary, variable pay, PF and the tax regime decide how much of the increase reaches your monthly pay. Compare the in-hand figures directly.",
+      },
+      {
+        question: "Why is my PF lower than 12% of basic?",
+        answer:
+          "The calculator caps PF at the statutory wage ceiling of ₹1.8 lakh of basic per year. Many companies pay 12% on the full basic; if so, your PF deduction will be higher and in-hand slightly lower.",
+      },
+      {
+        question: "Is the new tax regime zero tax up to ₹12.75 lakh?",
+        answer:
+          "For a resident individual, taxable income up to ₹12 lakh gets the section 87A rebate. Including the ₹75,000 standard deduction, gross salary up to ₹12.75 lakh can have zero income tax.",
+      },
+      {
+        question: "Does the calculator include employer PF and gratuity?",
+        answer:
+          "It treats CTC as the total cost to the company, so employer contributions are already inside CTC. Only employee-side deductions are subtracted to arrive at in-hand pay.",
+      },
+    ],
+  },
+
   "emi-calculator": {
     markdown: `## What an EMI is made of
 
@@ -573,6 +692,121 @@ Export to PDF unless the portal explicitly asks for DOCX; PDF keeps the layout i
         question: "Why did my resume disappear in the ATS?",
         answer:
           "Usually because key details were in a text box, table, header or image. Rebuild it as a single-column document with standard headings and plain text, then test by pasting it into a text editor.",
+      },
+    ],
+  },
+
+  "resume-analyzer": {
+    markdown: `## What an ATS does with your resume
+
+Most mid-sized and large employers use an applicant tracking system to collect applications and rank candidates. When you upload a PDF or DOCX, the ATS parses it into fields: name and contact details, work history, education, skills and dates. It then matches keywords and structure against the job description. A resume that looks good to a person can fail this step if headings are unusual, dates are inside graphics, or text sits in tables and text boxes the parser skips.
+
+## What the analyzer checks
+
+The Resume Analyzer reads your file in the browser and produces four things:
+
+- An ATS compatibility score with a category breakdown covering layout, sections, dates, contact details and keyword coverage.
+- A job description match when you paste the target JD. It lists the required skills you already cover and the gaps you are missing.
+- Rewrite suggestions for weak verbs, clichés and achievements without numbers.
+- A re-check loop so you can change one thing at a time and see the score respond.
+
+## How to use it
+
+1. Upload a PDF or DOCX, or paste the resume text. Parsing runs locally in your browser, so the file is not uploaded to a server.
+2. Read the category breakdown first. Fix structural issues — missing headings, inconsistent dates, extra columns — before chasing keywords.
+3. Paste the job description of the role you want. Add only the missing skills you can honestly claim, using the employer's wording.
+4. Rewrite two or three bullets at a time. Replace "responsible for managing the team" with "led a team of six, cutting delivery time by 20%".
+5. Re-run the analysis and stop when the remaining gaps are things the job asks for that you do not have.
+
+## Getting a better score without gaming it
+
+- Keep one column with standard headings: Experience, Education, Skills.
+- Put dates in a consistent format such as Jan 2023 – Present.
+- Save as PDF unless the portal asks for DOCX, and check the exported file opens cleanly.
+- Put the most relevant experience on page one.
+- Never add a skill you cannot discuss in an interview; a keyword match that fails the interview is worse than a missing keyword.
+
+## What the score cannot tell you
+
+The analyzer models common screening behaviour; every company's ATS is configured differently. A high score does not guarantee an interview, and a low score is a prompt to fix the basics, not a verdict on your career. Use it to make the resume clearer, then test the final version by pasting it into a plain text editor: if the headings and dates still read in order, the ATS will see the same structure. Use the [Resume Builder](/tools/resume-builder) to rebuild a clean file and the [Sarkari Resume Template](/tools/sarkari-resume-template) for government applications, which follow a different format.`,
+    faqs: [
+      {
+        question: "Is my resume uploaded to a server?",
+        answer:
+          "No. PDF and DOCX parsing, scoring and suggestions run locally in your browser; the file never leaves your device. The job description is processed the same way.",
+      },
+      {
+        question: "Is a score above 80 good?",
+        answer:
+          "There is no official pass mark because each ATS scores differently. Above 80 usually means structure and keyword alignment are strong; focus on fixing low categories rather than chasing a number.",
+      },
+      {
+        question: "Can this guarantee an interview?",
+        answer:
+          "No. It checks clarity, parsing and keyword alignment. Employers still assess experience, portfolio, location and fit.",
+      },
+      {
+        question: "Should I add every missing keyword from the job description?",
+        answer:
+          "No. Add only skills you actually have and can explain. Stuffing keywords looks dishonest and hurts in the interview.",
+      },
+    ],
+  },
+
+  "sarkari-resume-template": {
+    markdown: `## What government job applications expect
+
+Recruitment in central and state government departments — SSC, UPSC, railways, banking, police, teaching and state PSUs — usually begins with a notification that specifies the application format. It may ask for a handwritten application, a downloadable proforma, or a bio-data in a particular order with details such as date of birth, educational qualifications with board and percentage, extra-curricular activities and a declaration. There is no single universal "sarkari resume" that fits every post, so read the latest notification first and follow its instructions.
+
+## What the template gives you
+
+The Sarkari Resume Template is an editable bio-data you can print or save as PDF. Fill in:
+
+- Personal details and contact information exactly as they appear in your matriculation certificate.
+- Educational qualifications with board or university, year of passing and marks or percentage.
+- Work experience if any — leave it blank for freshers.
+- Skills and the standard declaration, then place and date for the signature.
+- A photograph only if the notice asks for one and in the size it specifies.
+
+## How to use it step by step
+
+1. Read the recruitment notice and note the required format, fields and documents.
+2. Open the template and fill in each section. Keep the font and alignment plain.
+3. Preview the page and check that no field is cut off.
+4. Press Print or Save as PDF. Use A4 paper and print in black and white unless colour is requested.
+5. Attach self-attested copies of certificates in the order listed in the notice and tick any checklist required.
+
+## Common mistakes to avoid
+
+- Spelling your name or date of birth differently from the matric certificate; this is the most frequent cause of rejection at document verification.
+- Writing "as per resume" instead of listing exact marks, board and year.
+- Adding experience or qualifications you cannot prove.
+- Ignoring the notice's own proforma because a template looked neater.
+- Leaving the declaration unsigned or undated.
+
+## Check before you send
+
+Government offices process forms by hand as well as by computer. Use clear headings, consistent date formats and a tidy single-column layout so a clerk can find every detail quickly. Keep a digital copy of every application you send, with the fee receipt and acknowledgement number. And check the last date twice: a late form is not accepted, however good it looks. For private-sector roles use the [Resume Builder](/tools/resume-builder) instead, and run it through the [Resume Analyzer](/tools/resume-analyzer) to check ATS fit.`,
+    faqs: [
+      {
+        question: "Is there one official government resume format?",
+        answer:
+          "No. Each recruiting body sets its own format in the notification. The template is a starting point; the notice always takes priority.",
+      },
+      {
+        question: "Can I use this for private jobs?",
+        answer:
+          "It works, but government bio-data includes fields such as a declaration, marks and board that private recruiters rarely need. The Resume Builder is better for corporate applications.",
+      },
+      {
+        question: "Should I attach a photo?",
+        answer:
+          "Only if the notification asks for one, and follow its size and background rules.",
+      },
+      {
+        question: "How do I save the template as PDF?",
+        answer:
+          "Click Print / Save as PDF and choose 'Save as PDF' in the print dialog. A single page prints cleanly on A4.",
       },
     ],
   },
