@@ -27,6 +27,8 @@
     "seed:blog:7": "tsx scripts/seed-blog-7.ts",
     "seed:blog:7b": "tsx scripts/seed-blog-7b.ts",
     "seed:blog:8": "tsx scripts/seed-blog-8.ts",
+    "blog:publish": "tsx scripts/publish-blog-batch.ts",
+    "blog:publish:dry": "tsx scripts/publish-blog-batch.ts --dry-run",
     "db:studio": "prisma studio",
     "youtube:shorts": "tsx scripts/youtube-shorts/run.ts",
     "youtube:token": "node scripts/youtube-shorts/get-refresh-token.mjs",
