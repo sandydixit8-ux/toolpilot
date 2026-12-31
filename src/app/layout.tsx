@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/header";
+import { HolidayBanner } from "@/components/layout/holiday-banner";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsent } from "@/components/ui/cookie-consent";
 import { FundingChoices } from "@/components/consent/funding-choices";
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} min-h-screen bg-background text-foreground antialiased`}>
         <Providers>
           <I18nProvider>
+            <HolidayBanner />
             <Header />
             <main id="main-content" className="flex-1">{children}</main>
             <Footer />
